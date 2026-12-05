@@ -91,7 +91,8 @@
       }
 
       var mensaje = valor("mensaje");
-      if (mensaje.length > 1000) mensaje = mensaje.slice(0, 1000) + "…";
+      var caracteres = Array.from(mensaje);
+      if (caracteres.length > 1000) mensaje = caracteres.slice(0, 1000).join("") + "…";
 
       var lineas = [
         "Hola, quiero recibir información sobre «Automatiza tu Negocio en 7 Pasos».",
