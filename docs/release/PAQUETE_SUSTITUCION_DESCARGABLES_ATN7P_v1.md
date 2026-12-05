@@ -4,7 +4,7 @@ Producto: **Automatiza tu Negocio en 7 Pasos**
 
 Estado: **PREPARADO PARA PRUEBA PRIVADA — NO PUBLICAR**
 
-Fecha de corte: **28 de noviembre de 2026**
+Fecha de corte: **4 de diciembre de 2026**
 
 ## Propósito
 
@@ -19,14 +19,14 @@ Dejar una única referencia operativa para sustituir, cuando exista autorizació
 - [PDF privado anterior del cuaderno](https://drive.google.com/file/d/1u7DcrxMBdGog9VlBz2Jz6rTUyl7J8jEm/view)
 - [Hallazgo y cotejo QA](https://github.com/KatherineStehberg/ksl-orquestador/issues/127#issuecomment-7225564161)
 - [Verificación de la fórmula corregida](https://github.com/KatherineStehberg/ksl-orquestador/issues/127#issuecomment-7228786498)
-- [Verificación editorial del cuaderno](https://github.com/KatherineStehberg/ksl-orquestador/issues/127#issuecomment-7229706199)
+- [PDF candidato vigente y verificación del enlace de entrega](https://github.com/KatherineStehberg/ksl-orquestador/issues/127#issuecomment-7427054723)
 
 ## Baseline del paquete candidato
 
 | Recurso | Nombre de entrega | Bytes | SHA-256 | Control principal |
 |---|---|---:|---|---|
 | Workbook corregido | `Workbook-Automatiza-7-Pasos.xlsx` | 21.116 | `61538c4fe8213794e46b780b7eb5de2f9e50b39dbc8e85d921088a156bb88cfb` | `4 n8n esencial!I15` excluye `No aplica` y `No probado` del denominador. |
-| Cuaderno exportado desde el maestro actual | `Cuaderno-del-estudiante-Automatiza-7-Pasos.pdf` | 211.405 | `c7fd7c0773d698a6904c7fbe63651228a0db020d6ff976fee0cde875c8137824` | 14 páginas A4; la entrega final reúne las evidencias en un proyecto y espera la confirmación de la actividad. |
+| Cuaderno exportado desde el maestro actual | `Cuaderno-del-estudiante-Automatiza-7-Pasos.pdf` | 213.491 | `f0727481149bfdef304bc2f23f276d3341ffdebaf1ae4a15b6a9e3b21427e4f0` | 14 páginas A4; un ZIP con las evidencias de los siete pasos y enlace a «Proyecto final — entrega única» (56834). |
 
 Los nombres de entrega conservan las URL públicas actuales. Los archivos candidatos no deben sobrescribir los descargables vigentes durante la prueba privada.
 
@@ -56,17 +56,17 @@ Resultados de aceptación:
 
 La versión pública registrada por QA mide 209.514 bytes y tiene SHA-256 `0263e8aebcb45787879cd1138be4a261d9f8a8a1f36c51df27b330f482f347f0`.
 
-La exportación actual del maestro abre correctamente, tiene 14 páginas A4 y no está cifrada. Sus catorce páginas fueron renderizadas e inspeccionadas. No se observaron cortes, superposiciones ni glifos rotos. Frente al PDF privado anterior, el cambio textual está limitado a la sección `Entrega final`: pide conservar el paquete hasta que la actividad esté confirmada, en vez de indicar un envío no verificado.
+La exportación actual del maestro abre correctamente, tiene 14 páginas A4 y no está cifrada. Se renderizaron las catorce páginas, se inspeccionaron la portada y el cierre y se comprobó que el vínculo del PDF apunta a la actividad 56834. El cambio en el texto del maestro se limitó al párrafo `Entrega final`. La aceptación del ZIP sigue pendiente de prueba con el rol estudiante.
 
 ## Secuencia autorizable y reversible
 
 1. Registrar la aprobación de Katherine para usar este baseline en una prueba privada.
 2. Descargar los dos archivos públicos vigentes y conservarlos con fecha, bytes y SHA-256 como copia de reversa.
-3. Exportar nuevamente el Google Doc maestro a PDF. Si cambia su hash, repetir el control de 14 páginas, texto final y render antes de continuar.
+3. Usar el [PDF candidato referenciado en #127](https://github.com/KatherineStehberg/ksl-orquestador/issues/127#issuecomment-7427054723) y cotejar su SHA-256 con la tabla. Para un PDF reexportado, registrar su hash y repetir el control de 14 páginas, render, texto y destino del enlace.
 4. Cargar los candidatos en una ubicación privada o de staging. No reemplazar todavía las URL públicas.
 5. Ingresar con un rol estudiante autorizado y descargar ambos candidatos.
 6. Abrir el workbook y ejecutar los tres casos de aceptación de `I15` en una copia descartable.
-7. Abrir el PDF, recorrer las catorce páginas y verificar que termina con la instrucción de conservar el proyecto hasta confirmar la actividad.
+7. Abrir el PDF, recorrer las catorce páginas y abrir desde el enlace la actividad 56834. Con el rol estudiante autorizado, subir un único ZIP con datos ficticios en la prueba privada y comprobar su recepción.
 8. Registrar navegador, dispositivo, fecha, resultado, bytes y hashes obtenidos desde el LMS.
 9. Solo con los controles aprobados y autorización explícita, sustituir cada archivo conservando el nombre público.
 10. Volver a descargar desde las URL públicas, cotejar los hashes y probar el recorrido como estudiante.
@@ -81,6 +81,7 @@ La exportación actual del maestro abre correctamente, tiene 14 páginas A4 y no
 - [ ] Prueba privada con rol estudiante.
 - [ ] Tres casos de `I15` aprobados.
 - [ ] Descarga del PDF y revisión de las catorce páginas aprobadas.
+- [ ] El rol estudiante abrió la actividad desde el PDF y se comprobó la recepción del ZIP ficticio.
 - [ ] Evidencia de escritorio y móvil registrada.
 - [ ] Reversa probada o documentada antes de la sustitución.
 - [ ] Sustitución pública autorizada por separado.
@@ -98,6 +99,7 @@ La exportación actual del maestro abre correctamente, tiene 14 páginas A4 y no
 | Casos I15 | 0 % / 100 % / 50 % |
 | Hash PDF descargado | |
 | Páginas PDF | 14 |
+| Actividad 56834 y recepción del ZIP ficticio | |
 | Resultado | Aprobado / Bloqueado |
 | Evidencia | Enlace o identificador |
 | Reversa requerida | Sí / No |
