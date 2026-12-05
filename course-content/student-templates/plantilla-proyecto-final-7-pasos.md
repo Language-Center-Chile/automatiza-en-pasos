@@ -134,16 +134,13 @@ Antes de dar por terminado el proyecto:
 
 ## 10. Preparación del paquete
 
-Conserva en una carpeta personal:
+Reúne el workbook, el cuaderno y las evidencias de los siete pasos en **un solo archivo ZIP**. Usa el patrón `Proyecto_Final_Nombre_Apellido.zip` indicado en el curso. Para una prueba, utiliza un alias ficticio.
 
-1. Esta plantilla completada.
-2. La copia personal del workbook.
-3. El cuaderno de evaluaciones del estudiante.
-4. Las capturas o archivos citados en el índice de evidencias.
+- `01_Workbook_Automatiza.xlsx`: tu copia completada del workbook.
+- `02_Cuaderno_Automatiza.pdf`: tu cuaderno de evaluaciones.
+- `Evidencias/` (opcional): esta plantilla, capturas y otros archivos citados en el índice, cuando necesites incluirlos.
 
-Nombre sugerido de carpeta: `ATN7P_Proyecto_Final_[AliasFicticio]_[AAAA-MM-DD]`.
-
-**No subas ni envíes el paquete todavía.** La actividad final, los formatos permitidos, la recepción y el acceso con rol estudiante deben probarse en el LMS antes de indicar un canal de entrega. Hasta entonces, conserva todo localmente y no inventes una URL ni una confirmación de recepción.
+Guarda una copia local. Abre [Proyecto final — entrega única](https://languagecenterchile.com/courses-page/automatiza-tu-negocio-en-7-pasos/56834/) en el Paso 7 con tu cuenta de estudiante. Si la actividad está habilitada para tu cuenta, adjunta el ZIP y verifica que quede registrado. Si no puedes acceder, adjuntar el archivo o ver la confirmación, conserva tu copia y solicita ayuda al equipo del curso.
 
 ---
 
