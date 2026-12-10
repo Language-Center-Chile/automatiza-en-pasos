@@ -4,7 +4,7 @@ Producto: **Automatiza tu Negocio en 7 Pasos**
 
 Estado: **PREPARADO PARA PRUEBA PRIVADA — NO PUBLICAR**
 
-Fecha de corte: **4 de diciembre de 2026**
+Fecha de corte: **10 de diciembre de 2026**
 
 ## Propósito
 
@@ -20,6 +20,8 @@ Dejar una única referencia operativa para sustituir, cuando exista autorizació
 - [Hallazgo y cotejo QA](https://github.com/KatherineStehberg/ksl-orquestador/issues/127#issuecomment-7225564161)
 - [Verificación de la fórmula corregida](https://github.com/KatherineStehberg/ksl-orquestador/issues/127#issuecomment-7228786498)
 - [PDF candidato vigente y verificación del enlace de entrega](https://github.com/KatherineStehberg/ksl-orquestador/issues/127#issuecomment-7427054723)
+- [Autorización registrada de la prueba privada](https://github.com/KatherineStehberg/ksl-orquestador/issues/127#issuecomment-7428549346)
+- [ZIP ficticio para la prueba de recepción](https://github.com/KatherineStehberg/ksl-orquestador/issues/127#issuecomment-7431314059) y [cotejo del paquete](https://github.com/KatherineStehberg/ksl-orquestador/issues/127#issuecomment-7586709065)
 
 ## Baseline del paquete candidato
 
@@ -60,13 +62,13 @@ La exportación actual del maestro abre correctamente, tiene 14 páginas A4 y no
 
 ## Secuencia autorizable y reversible
 
-1. Registrar la aprobación de Katherine para usar este baseline en una prueba privada.
+1. Usar el baseline con la [autorización ya registrada para la prueba privada](https://github.com/KatherineStehberg/ksl-orquestador/issues/127#issuecomment-7428549346). El responsable LMS confirma que puede entrar al curso o a su copia de prueba con la cuenta de estudiante matriculada y autorizada antes de realizar cualquier carga.
 2. Descargar los dos archivos públicos vigentes y conservarlos con fecha, bytes y SHA-256 como copia de reversa.
 3. Usar el [PDF candidato referenciado en #127](https://github.com/KatherineStehberg/ksl-orquestador/issues/127#issuecomment-7427054723) y cotejar su SHA-256 con la tabla. Para un PDF reexportado, registrar su hash y repetir el control de 14 páginas, render, texto y destino del enlace.
 4. Cargar los candidatos en una ubicación privada o de staging. No reemplazar todavía las URL públicas.
 5. Ingresar con un rol estudiante autorizado y descargar ambos candidatos.
 6. Abrir el workbook y ejecutar los tres casos de aceptación de `I15` en una copia descartable.
-7. Abrir el PDF, recorrer las catorce páginas y abrir desde el enlace la actividad 56834. Con el rol estudiante autorizado, subir un único ZIP con datos ficticios en la prueba privada y comprobar su recepción.
+7. Abrir el PDF, recorrer las catorce páginas y abrir desde el enlace la actividad 56834. Con el rol estudiante autorizado, comprobar si la actividad ya registra el [ZIP ficticio de prueba](https://github.com/KatherineStehberg/ksl-orquestador/issues/127#issuecomment-7431314059). Si aún no hay entrega, subirlo una sola vez en la prueba privada. Volver a abrir la actividad y comprobar que MasterStudy muestre el archivo recibido.
 8. Registrar navegador, dispositivo, fecha, resultado, bytes y hashes obtenidos desde el LMS.
 9. Solo con los controles aprobados y autorización explícita, sustituir cada archivo conservando el nombre público.
 10. Volver a descargar desde las URL públicas, cotejar los hashes y probar el recorrido como estudiante.
@@ -74,7 +76,7 @@ La exportación actual del maestro abre correctamente, tiene 14 páginas A4 y no
 
 ## Quality Gate
 
-- [ ] Aprobación humana registrada.
+- [x] Autorización de Katherine registrada para la prueba privada.
 - [ ] Respaldo de ambos archivos públicos con hashes.
 - [ ] Workbook candidato: 21.116 bytes y hash esperado.
 - [ ] PDF candidato: 14 páginas A4, hash vigente y texto final correcto.
@@ -104,6 +106,6 @@ La exportación actual del maestro abre correctamente, tiene 14 páginas A4 y no
 | Evidencia | Enlace o identificador |
 | Reversa requerida | Sí / No |
 
-## Decisión pendiente
+## Acceso pendiente y decisión posterior
 
-Katherine debe decidir si aprueba este baseline de dos archivos para una prueba privada de sustitución en el LMS. La aprobación no autoriza publicación ni reemplazo en producción.
+El responsable LMS realiza la prueba cuando disponga de la sesión de estudiante de QA matriculado. Registra el resultado en [#127](https://github.com/KatherineStehberg/ksl-orquestador/issues/127). Tras la verificación, Katherine decide si autoriza sustituir ambos descargables en producción.
