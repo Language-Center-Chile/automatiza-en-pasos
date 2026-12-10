@@ -168,7 +168,7 @@
     -->
     <form class="form" id="lead-form" action="mailto:contacto@languagecenterchile.com?subject=%5BAutomatiza%207%20Pasos%5D%20Solicitud%20de%20informaci%C3%B3n" method="post" enctype="text/plain">
       <div class="form__row">
-        <label class="field"><span>Nombre</span><input type="text" name="nombre" required autocomplete="name" placeholder="Tu nombre"></label>
+        <label class="field"><span>Nombre</span><input type="text" name="nombre" required pattern=".*\S.*" autocomplete="name" placeholder="Tu nombre"></label>
         <label class="field"><span>Email</span><input type="email" name="email" required autocomplete="email" placeholder="tu@correo.com"></label>
       </div>
       <div class="form__row">
