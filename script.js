@@ -28,7 +28,8 @@
     var panel = item.querySelector(".faq__a");
     item.classList.toggle("is-open", open);
     btn.setAttribute("aria-expanded", open ? "true" : "false");
-    panel.style.maxHeight = open ? panel.scrollHeight + "px" : null;
+    panel.hidden = !open;
+    panel.style.maxHeight = open ? "none" : "";
   }
   items.forEach(function (item) {
     var btn = item.querySelector(".faq__q");
@@ -37,8 +38,7 @@
       items.forEach(function (other) { if (other !== item) setOpen(other, false); });
       setOpen(item, !isOpen);
     });
-    // Estado inicial
-    if (item.classList.contains("is-open")) setOpen(item, true);
+    setOpen(item, item.classList.contains("is-open"));
   });
 
   /* ---------- Formulario "Solicitar información" (destino: correo) ---------- */
