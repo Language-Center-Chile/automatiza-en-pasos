@@ -6,7 +6,7 @@ const { runInNewContext } = require("node:vm");
 
 const script = readFileSync(join(__dirname, "..", "script.js"), "utf8");
 
-function landing({ valid = true, query = "" } = {}) {
+function landing({ valid = true, query = "", message = "Línea 1\nLínea 2\r\nLínea 3 & 😀" } = {}) {
   const location = { href: "", search: query };
   const window = { location };
   const callbacks = {};
@@ -32,7 +32,7 @@ function landing({ valid = true, query = "" } = {}) {
     elements: {
       nombre: { value: "Persona ficticia" },
       email: { value: "consulta@example.org" },
-      mensaje: { value: "Línea 1\nLínea 2\r\nLínea 3 & 😀" },
+      mensaje: { value: message, focus() { this.focused = true; } },
     },
     addEventListener(event, fn) { callbacks[event] = fn; },
     checkValidity() { return valid; },
@@ -42,7 +42,7 @@ function landing({ valid = true, query = "" } = {}) {
   const elements = { "nav-menu": menu, "lead-form": form, "form-status": status };
   const document = { querySelector: () => toggle, getElementById: id => elements[id] };
   runInNewContext(script, { document, window, URLSearchParams });
-  return { attributes, callbacks, form, location, toggle };
+  return { attributes, callbacks, form, location, status, toggle };
 }
 
 test("un formulario inválido conserva la navegación y marca el error", () => {
@@ -74,4 +74,18 @@ test("Escape cierra el menú y devuelve el foco al botón", () => {
   assert.equal(attributes["aria-expanded"], "false");
   assert.equal(attributes["aria-label"], "Abrir menú");
   assert.equal(toggle.focused, true);
+});
+
+test("el límite admite 1000 caracteres completos y conserva el texto si se supera", () => {
+  const atLimit = "a".repeat(999) + "😀";
+  const valid = landing({ message: atLimit });
+  valid.callbacks.submit({ preventDefault() {} });
+  assert.ok(new URL(valid.location.href).searchParams.get("body").includes(atLimit));
+  const overLimit = atLimit + "b";
+  const long = landing({ message: overLimit });
+  long.callbacks.submit({ preventDefault() {} });
+  assert.equal(long.location.href, "");
+  assert.equal(long.form.elements.mensaje.value, overLimit);
+  assert.equal(long.form.elements.mensaje.focused, true);
+  assert.match(long.status.textContent, /1000 caracteres/);
 });

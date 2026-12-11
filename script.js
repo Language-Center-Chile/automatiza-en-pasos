@@ -86,8 +86,12 @@
       }
 
       var mensaje = valor("mensaje");
-      var caracteres = Array.from(mensaje);
-      if (caracteres.length > 1000) mensaje = caracteres.slice(0, 1000).join("") + "…";
+      if (Array.from(mensaje).length > 1000) {
+        status.textContent = "Reduce tu mensaje a 1000 caracteres o menos para preparar el correo.";
+        status.classList.add("err");
+        form.elements.mensaje.focus();
+        return;
+      }
 
       var lineas = [
         "Hola, quiero recibir información sobre «Automatiza tu Negocio en 7 Pasos».",
