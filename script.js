@@ -29,6 +29,10 @@
         toggle.focus();
       }
     });
+
+    toggle.parentElement.classList.add("nav--interactive");
+    var header = toggle.closest(".site-header");
+    if (header) header.classList.add("site-header--interactive");
   }
 
   /* ---------- Formulario "Solicitar información" (destino: correo) ---------- */
