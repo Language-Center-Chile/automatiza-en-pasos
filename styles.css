@@ -301,6 +301,13 @@ section[id]{scroll-margin-top:84px;}
 .wa-float svg{width:30px;height:30px;fill:#fff;}
 
 /* ---------- Focus accesible ---------- */
+.skip-link{
+  position:fixed;top:.5rem;left:.5rem;z-index:100;
+  padding:.65rem 1rem;background:#fff;color:var(--navy);border:2px solid var(--navy);
+  transform:translateY(calc(-100% - 1rem));
+}
+.skip-link:focus{transform:none;}
+#contenido-principal{scroll-margin-top:76px;}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
   outline:3px solid rgba(231,97,10,.45);outline-offset:2px;border-radius:6px;
 }
