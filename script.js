@@ -89,9 +89,10 @@
         "Origen: " + origenCampana()
       ];
 
-      var enlace = "mailto:" + DESTINO +
+      var cuerpo = lineas.join("\n").replace(/\r\n|\r|\n/g, "\r\n");
+    var enlace = "mailto:" + DESTINO +
         "?subject=" + encodeURIComponent(ASUNTO) +
-        "&body=" + encodeURIComponent(lineas.join("\n"));
+        "&body=" + encodeURIComponent(cuerpo);
 
       status.textContent = "Se abrirá tu correo con la solicitud lista. Revísala y presiona Enviar. Si no se abre, escríbenos a " + DESTINO + ".";
       status.classList.add("ok");
