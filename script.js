@@ -21,26 +21,6 @@
     });
   }
 
-  /* ---------- Acordeón FAQ ---------- */
-  var items = document.querySelectorAll(".faq__item");
-  function setOpen(item, open) {
-    var btn = item.querySelector(".faq__q");
-    var panel = item.querySelector(".faq__a");
-    item.classList.toggle("is-open", open);
-    btn.setAttribute("aria-expanded", open ? "true" : "false");
-    panel.hidden = !open;
-    panel.style.maxHeight = open ? "none" : "";
-  }
-  items.forEach(function (item) {
-    var btn = item.querySelector(".faq__q");
-    btn.addEventListener("click", function () {
-      var isOpen = item.classList.contains("is-open");
-      items.forEach(function (other) { if (other !== item) setOpen(other, false); });
-      setOpen(item, !isOpen);
-    });
-    setOpen(item, item.classList.contains("is-open"));
-  });
-
   /* ---------- Formulario "Solicitar información" (destino: correo) ---------- */
   // Decisión de Katherine (01-11-2026): las solicitudes llegan a contacto@languagecenterchile.com.
   // El sitio no envía datos a terceros: arma un mailto y abre el programa de correo de la persona.

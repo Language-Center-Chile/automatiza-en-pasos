@@ -227,13 +227,14 @@ section[id]{scroll-margin-top:84px;}
 /* ---------- FAQ ---------- */
 .faq{margin-top:18px;}
 .faq__item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:11px;overflow:hidden;}
-.faq__item.is-open{border-color:#f3c3a0;box-shadow:0 6px 14px rgba(0,52,102,.05);}
+.faq__item[open]{border-color:#f3c3a0;box-shadow:0 6px 14px rgba(0,52,102,.05);}
 .faq__q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;
   background:none;border:none;cursor:pointer;padding:15px 18px;text-align:left;
   font-family:'Manrope';font-weight:700;font-size:14.5px;color:var(--navy);}
 .faq__chev{flex:0 0 auto;width:20px;height:20px;fill:none;stroke:#9aa6b2;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s;}
-.faq__item.is-open .faq__chev{transform:rotate(180deg);stroke:var(--orange);}
-.faq__a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.faq__item[open] .faq__chev{transform:rotate(180deg);stroke:var(--orange);}
+.faq__q::-webkit-details-marker{display:none;}
+.faq__q:focus-visible{outline:2px solid var(--orange-dark);outline-offset:-3px;}
 .faq__a p{padding:0 18px 16px;font-size:13px;color:var(--muted);line-height:1.55;}
 
 /* ---------- CTA final ---------- */
