@@ -54,6 +54,8 @@ Resultados de aceptación:
 | Un `Aprobado` y un `No aplica` | 100 % |
 | Un `Aprobado`, un `Fallido` y un `No probado` | 50 % |
 
+**Control de entrada pendiente.** En este candidato, las listas de estado de las siete hojas y la de resultados de `4 n8n esencial!E16:E22` tienen `showErrorMessage="0"`. Las fórmulas comparan los estados con los valores de la lista. Una entrada no reconocida puede quedar fuera de la tasa o contarse como cero en el avance. En una copia descartable, escribir manualmente un estado inexistente en `4 n8n esencial!B4` y un resultado inexistente en `E17`, dejando un `Aprobado` en `E16`. El control pasa si la entrada se rechaza o queda señalada antes de interpretar los indicadores. Volver a seleccionar valores válidos y repetir los tres casos de `I15`. Si la entrada queda sin señalar, corregir la validación en una revisión candidata y registrar su nuevo hash antes de sustituir el archivo público.
+
 ### Cuaderno
 
 La versión pública registrada por QA mide 209.514 bytes y tiene SHA-256 `0263e8aebcb45787879cd1138be4a261d9f8a8a1f36c51df27b330f482f347f0`.
@@ -82,6 +84,7 @@ La exportación actual del maestro abre correctamente, tiene 14 páginas A4 y no
 - [ ] PDF candidato: 14 páginas A4, hash vigente y texto final correcto.
 - [ ] Prueba privada con rol estudiante.
 - [ ] Tres casos de `I15` aprobados.
+- [ ] Entradas fuera de lista en estado de módulo y resultado n8n rechazadas o señaladas; los tres casos válidos siguen conformes.
 - [ ] Descarga del PDF y revisión de las catorce páginas aprobadas.
 - [ ] El rol estudiante abrió la actividad desde el PDF y se comprobó la recepción del ZIP ficticio.
 - [ ] Evidencia de escritorio y móvil registrada.
