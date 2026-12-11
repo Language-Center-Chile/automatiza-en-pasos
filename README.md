@@ -1,55 +1,28 @@
-# Automatiza tu Negocio en 7 pasos — Landing
+# Automatiza tu Negocio en 7 Pasos — Landing candidata
 
-Landing page del curso de Language Center Chile, en alianza con Aleph Server.
-Sitio estático (HTML + CSS + JS), listo para GitHub Pages.
+Página estática de Language Center Chile, en alianza con Aleph Server. Se puede revisar localmente antes de publicar.
+
+## Probar en local
+
+Desde la raíz del repositorio, ejecuta `python3 -m http.server 8000 --bind 127.0.0.1` y abre `http://127.0.0.1:8000/`.
+
+## Solicitudes de información
+
+Los botones «Solicitar información» llevan al formulario de la página. Tras validar los campos y el consentimiento, `script.js` prepara un correo para `contacto@languagecenterchile.com` y abre el cliente del visitante. El visitante decide si lo envía. Si el cliente no abre, el enlace de ayuda muestra el mismo buzón. El formulario nativo conserva ese destino cuando JavaScript está deshabilitado.
+
+- En móvil y escritorio, prueba que los botones lleven al formulario. Usa datos ficticios.
+- Comprueba que un nombre en blanco o la falta de consentimiento impidan continuar.
+- Con datos válidos, revisa el destinatario y el asunto en el borrador. Cierra el borrador sin enviarlo. La apertura del cliente confirma la preparación del mensaje. La recepción en el buzón requiere una prueba autorizada por separado.
+
+La ficha de MasterStudy tiene su propia configuración. Mientras el checkout de Shiluv esté pendiente, esta landing ofrece un recorrido de consulta por correo. El estado de los botones de compra de MasterStudy se comprueba en su ficha pública.
 
 ## Archivos
-- `index.html` — estructura de la página.
-- `styles.css` — estilos (responsive, mobile-first).
-- `script.js` — acordeón FAQ, menú móvil y envío del formulario.
-- `assets/` — logos (Language Center y Aleph Server).
 
-## Publicar en GitHub Pages
-1. Sube estos archivos a la raíz del repositorio de LCC.
-2. En el repo: **Settings → Pages → Source: Deploy from branch → main / root**.
-3. La página queda en `https://<usuario>.github.io/<repo>/`.
-
-> Es un sitio estático: no necesita servidor. Lo único que se conecta aparte es el formulario (ver abajo).
-
-## Conectar el formulario de leads
-El formulario (sección "Agenda tu diagnóstico gratis") ya está construido. Falta apuntarlo a un destino. Elige UNA opción y reemplaza la URL del `action` en `index.html` (atributo `action="..."` del `<form id="lead-form">`):
-
-**Opción A — Formspree (la más rápida)**
-1. Crea un formulario en https://formspree.io con el correo `contacto@languagecenterchile.com`.
-2. Copia la URL que te dan (formato `https://formspree.io/f/xxxxx`).
-3. Pégala en el `action`. Listo: cada lead llega al correo (y a su panel/Sheet).
-
-**Opción B — Google Sheet (la "Excel de contactos")**
-1. Crea una Google Sheet.
-2. Extensiones → Apps Script → publica un script `doPost` como *Web app*.
-3. Pega la URL del Web app en el `action`. Cada lead se escribe como fila en la planilla.
-
-**Opción C — n8n (coherente con la marca)**
-1. Crea un *Webhook* en n8n (instancia de Aleph).
-2. Conecta el webhook a Google Sheets y/o a un correo a `contacto@languagecenterchile.com`.
-3. Pega la URL del webhook en el `action`.
-
-Mientras el `action` siga con `REEMPLAZAR_ID`, el formulario muestra un aviso de "modo demo" y no envía.
-
-## WhatsApp
-El botón flotante y los enlaces de WhatsApp apuntan a `https://wa.me/56962052499` (número de Katherine, **solo para pruebas**). Antes de publicar, reemplázalo por el número definitivo (buscar `56962052499` en `index.html`).
-
-## Pendientes de contenido
-- **Logo de Language Center**: incluido. Si hay una versión con "Chile", reemplazar `assets/logo-lc.png`.
-- **Ilustración del hero**: hay un marcador ("Ilustración amable"); reemplazar por la imagen final.
-- **Textos**: testimonios, respuestas del FAQ y descripciones son provisionales (fase de copy).
-- **Redes sociales**: los enlaces de Instagram y LinkedIn en el footer están en `#`; poner las URLs reales.
-
-## Módulos opcionales
-Las secciones **Bonos** y **Servicios / B2B** son opcionales. Para quitar cualquiera, borra su bloque `<section>...</section>` en `index.html` (las demás secciones se reconectan solas).
-
-## Valores
-Los precios son **referenciales** (pendientes de validación con datos reales de LCC), tal como están marcados en la página.
+- `index.html` contiene el contenido y el formulario.
+- `styles.css` contiene los estilos adaptables.
+- `script.js` gestiona el menú móvil, las preguntas frecuentes y la preparación del correo.
+- `assets/` contiene los recursos gráficos.
 
 ### Desarrolladores
+
 - Tiquitia: diseño y desarrollo.
