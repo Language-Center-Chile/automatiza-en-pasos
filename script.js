@@ -16,6 +16,7 @@
       a.addEventListener("click", function () {
         menu.classList.remove("is-open");
         toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Abrir menú");
       });
     });
   }
