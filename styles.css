@@ -268,6 +268,7 @@ section[id]{scroll-margin-top:84px;}
 .form__privacy p{margin-top:8px;}
 .form__privacy a{color:var(--navy);font-weight:600;}
 .form__privacy a:hover{text-decoration:none;}
+.form__fallback a{overflow-wrap:anywhere;}
 .form__status{margin-top:12px;font-size:13px;text-align:center;}
 .form__status.ok{color:#1c7c3c;}
 .form__status.err{color:#b3261e;}
