@@ -63,6 +63,8 @@ La versión pública registrada por QA mide 209.514 bytes y tiene SHA-256 `0263e
 
 La exportación actual del maestro abre correctamente, tiene 14 páginas A4 y no está cifrada. Se renderizaron las catorce páginas, se inspeccionaron la portada y el cierre y se comprobó que el vínculo del PDF apunta a la actividad 56834. El cambio en el texto del maestro se limitó al párrafo `Entrega final`. La aceptación del ZIP sigue pendiente de prueba con el rol estudiante.
 
+**Actualización editorial del 12 de diciembre.** La [copia revisable con el Paso 4 sincronizado](https://docs.google.com/document/d/13o-27hEvb_61PFdQ7ASZeOm0pro96_LdUHkrbdvSjDg/edit) está vinculada al [PR borrador #74](https://github.com/Language-Center-Chile/automatiza-en-pasos/pull/74). El PDF de la tabla sigue vigente para la prueba privada ya autorizada. Si Katherine aprueba la copia como maestro, el responsable editorial debe exportar un PDF nuevo, verificar las opciones del Paso 4, confirmar que el enlace sigue apuntando a la actividad 56834, y actualizar el enlace, los bytes y el SHA-256 de la tabla. Antes de la entrega, el responsable LMS repite la prueba con el nuevo PDF.
+
 ## Secuencia autorizable y reversible
 
 1. Usar el baseline con la [autorización ya registrada para la prueba privada](https://github.com/KatherineStehberg/ksl-orquestador/issues/127#issuecomment-7428549346). El responsable LMS confirma que puede entrar al curso o a su copia de prueba con la cuenta de estudiante matriculada y autorizada antes de realizar cualquier carga.
