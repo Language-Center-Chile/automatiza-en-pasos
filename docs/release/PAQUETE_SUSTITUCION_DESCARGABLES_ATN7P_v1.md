@@ -14,7 +14,7 @@ Dejar una única referencia operativa para sustituir, cuando exista autorizació
 
 - [Workbook servido actualmente por el LMS](https://languagecenterchile.com/wp-content/uploads/2026/11/Workbook-Automatiza-7-Pasos.xlsx)
 - [Workbook de referencia con fórmula corregida](https://chatgpt.com/library?file_id=libfile_f7ffc475d0108191bdf2511d95887167&account_id=personal)
-- [Workbook con validación de listas para QA privado](https://chatgpt.com/library?file_id=libfile_35dc05c35edc8191974bce3b639ad69b&account_id=personal) y [comparación con el XLSX público](https://github.com/KatherineStehberg/ksl-orquestador/issues/127#issuecomment-7639299201)
+- [Workbook con validación de listas para QA privado](https://docs.google.com/spreadsheets/d/1BPj3S_t1U2Iz_TU2vDWgw71QUluCD5ze/edit?usp=drivesdk&ouid=105378616665650908140&rtpof=true&sd=true) y [comparación con el XLSX público](https://github.com/KatherineStehberg/ksl-orquestador/issues/127#issuecomment-7639299201)
 - [Cuaderno servido actualmente por el LMS](https://languagecenterchile.com/wp-content/uploads/2026/11/Cuaderno-del-estudiante-Automatiza-7-Pasos.pdf)
 - [Cuaderno maestro en Google Docs](https://docs.google.com/document/d/1FaiNYUVcwkOiHGFGvAmvcCLz8A31gfs9jvVxI6PKTnU/edit)
 - [PDF privado anterior del cuaderno](https://drive.google.com/file/d/1u7DcrxMBdGog9VlBz2Jz6rTUyl7J8jEm/view)
@@ -67,7 +67,7 @@ La exportación actual del maestro abre correctamente, tiene 14 páginas A4 y no
 
 1. Usar el baseline con la [autorización ya registrada para la prueba privada](https://github.com/KatherineStehberg/ksl-orquestador/issues/127#issuecomment-7428549346). El responsable LMS confirma que puede entrar al curso o a su copia de prueba con la cuenta de estudiante matriculada y autorizada antes de realizar cualquier carga.
 2. Descargar los dos archivos públicos vigentes y conservarlos con fecha, bytes y SHA-256 como copia de reversa.
-3. Usar el [PDF candidato referenciado en #127](https://github.com/KatherineStehberg/ksl-orquestador/issues/127#issuecomment-7427054723) y cotejar su SHA-256 con la tabla. Para un PDF reexportado, registrar su hash y repetir el control de 14 páginas, render, texto y destino del enlace.
+3. Descargar el [XLSX candidato](https://docs.google.com/spreadsheets/d/1BPj3S_t1U2Iz_TU2vDWgw71QUluCD5ze/edit?usp=drivesdk&ouid=105378616665650908140&rtpof=true&sd=true) y el [PDF candidato](https://drive.google.com/file/d/1XC9Vs_0zymdW-ylsFaCihAwceEmlFUg_/view?usp=drivesdk) desde la carpeta privada de revisión. Cotejar el SHA-256 de ambos archivos con la tabla. Para un PDF reexportado, registrar su hash y repetir el control de 14 páginas, render, texto y destino del enlace.
 4. Cargar los candidatos en una ubicación privada o de staging. No reemplazar todavía las URL públicas.
 5. Ingresar con un rol estudiante autorizado y descargar ambos candidatos.
 6. Abrir el workbook y ejecutar los tres casos de aceptación de `I15` y el control de escritura y pegado en Excel, en una copia descartable.
