@@ -5,6 +5,27 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 
 const script = readFileSync(join(__dirname, "..", "script.js"), "utf8");
+const page = readFileSync(join(__dirname, "..", "index.html"), "utf8");
+
+test("sin JavaScript, las llamadas a consulta llevan al formulario y conservan el buzón aprobado", () => {
+  const links = [...page.matchAll(/<a\b([^>]*)>\s*Solicitar información\s*<\/a>/g)];
+  assert.ok(links.length > 0, "la landing debe ofrecer un enlace de consulta");
+  for (const [, attributes] of links) {
+    assert.match(attributes, /\bhref="#diagnostico"/);
+  }
+
+  const section = page.match(/<section\b[^>]*\bid="diagnostico"[^>]*>([\s\S]*?)<\/section>/);
+  assert.ok(section, "el destino de consulta debe existir");
+  const form = section[1].match(/<form\b[^>]*\bid="lead-form"[^>]*>([\s\S]*?)<\/form>/);
+  assert.ok(form, "la sección de consulta debe contener el formulario");
+  const action = form[0].match(/\baction="([^"]+)"/);
+  assert.ok(action, "el formulario necesita un destino nativo");
+  const target = new URL(action[1]);
+  assert.equal(target.protocol, "mailto:");
+  assert.equal(target.pathname, "contacto@languagecenterchile.com");
+  assert.deepEqual([...target.searchParams], [["subject", "[Automatiza 7 Pasos] Solicitud de información"]]);
+  assert.match(form[1], /<input\b[^>]*\bname="consentimiento_contacto"[^>]*\brequired\b/);
+});
 
 function landing({ valid = true, query = "", message = "Línea 1\nLínea 2\r\nLínea 3 & 😀" } = {}) {
   const location = { href: "", search: query };
