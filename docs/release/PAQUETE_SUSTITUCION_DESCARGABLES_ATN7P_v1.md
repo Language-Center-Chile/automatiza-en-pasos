@@ -4,7 +4,7 @@ Producto: **Automatiza tu Negocio en 7 Pasos**
 
 Estado: **PREPARADO PARA PRUEBA PRIVADA — NO PUBLICAR**
 
-Fecha de corte: **10 de diciembre de 2026**
+Fecha de corte: **11 de diciembre de 2026**
 
 ## Propósito
 
@@ -13,7 +13,8 @@ Dejar una única referencia operativa para sustituir, cuando exista autorizació
 ## Fuentes revisadas
 
 - [Workbook servido actualmente por el LMS](https://languagecenterchile.com/wp-content/uploads/2026/11/Workbook-Automatiza-7-Pasos.xlsx)
-- [Workbook corregido para revisión](https://chatgpt.com/library?file_id=libfile_f7ffc475d0108191bdf2511d95887167&account_id=personal)
+- [Workbook de referencia con fórmula corregida](https://chatgpt.com/library?file_id=libfile_f7ffc475d0108191bdf2511d95887167&account_id=personal)
+- [Workbook con validación de listas para QA privado](https://chatgpt.com/library?file_id=libfile_35dc05c35edc8191974bce3b639ad69b&account_id=personal) y [comparación con el XLSX público](https://github.com/KatherineStehberg/ksl-orquestador/issues/127#issuecomment-7639299201)
 - [Cuaderno servido actualmente por el LMS](https://languagecenterchile.com/wp-content/uploads/2026/11/Cuaderno-del-estudiante-Automatiza-7-Pasos.pdf)
 - [Cuaderno maestro en Google Docs](https://docs.google.com/document/d/1FaiNYUVcwkOiHGFGvAmvcCLz8A31gfs9jvVxI6PKTnU/edit)
 - [PDF privado anterior del cuaderno](https://drive.google.com/file/d/1u7DcrxMBdGog9VlBz2Jz6rTUyl7J8jEm/view)
@@ -27,10 +28,10 @@ Dejar una única referencia operativa para sustituir, cuando exista autorizació
 
 | Recurso | Nombre de entrega | Bytes | SHA-256 | Control principal |
 |---|---|---:|---|---|
-| Workbook corregido | `Workbook-Automatiza-7-Pasos.xlsx` | 21.116 | `61538c4fe8213794e46b780b7eb5de2f9e50b39dbc8e85d921088a156bb88cfb` | `4 n8n esencial!I15` excluye `No aplica` y `No probado` del denominador. |
+| Workbook para QA privado | `Workbook-candidato-validacion.xlsx` | 21.370 | `e5fb8177b98514718586cb7c2996a9fc7d18cd5a78106f1ed41f05e8cce6b262` | `4 n8n esencial!I15` excluye `No aplica` y `No probado`. Ocho listas usan alerta de detención. |
 | Cuaderno exportado desde el maestro actual | `Cuaderno-del-estudiante-Automatiza-7-Pasos.pdf` | 213.491 | `f0727481149bfdef304bc2f23f276d3341ffdebaf1ae4a15b6a9e3b21427e4f0` | 14 páginas A4; un ZIP con las evidencias de los siete pasos y enlace a «Proyecto final — entrega única» (56834). |
 
-Los nombres de entrega conservan las URL públicas actuales. Los archivos candidatos no deben sobrescribir los descargables vigentes durante la prueba privada.
+El workbook anterior de 21.116 bytes (SHA-256 `61538c4fe8213794e46b780b7eb5de2f9e50b39dbc8e85d921088a156bb88cfb`) queda como referencia de comparación. Usar la copia de 21.370 bytes para el QA privado. Si Katherine autoriza una sustitución posterior, el nombre público seguirá siendo `Workbook-Automatiza-7-Pasos.xlsx`.
 
 ## Diferencias comprobadas
 
@@ -52,9 +53,9 @@ Resultados de aceptación:
 |---|---:|
 | Sin pruebas ejecutadas | 0 % |
 | Un `Aprobado` y un `No aplica` | 100 % |
-| Un `Aprobado`, un `Fallido` y un `No probado` | 50 % |
+| Un `Aprobado`, un `Fallido`, un `No aplica` y cuatro `No probado` | 50 % |
 
-**Control de entrada pendiente.** En este candidato, las listas de estado de las siete hojas y la de resultados de `4 n8n esencial!E16:E22` tienen `showErrorMessage="0"`. Las fórmulas comparan los estados con los valores de la lista. Una entrada no reconocida puede quedar fuera de la tasa o contarse como cero en el avance. En una copia descartable, escribir manualmente un estado inexistente en `4 n8n esencial!B4` y un resultado inexistente en `E17`, dejando un `Aprobado` en `E16`. El control pasa si la entrada se rechaza o queda señalada antes de interpretar los indicadores. Volver a seleccionar valores válidos y repetir los tres casos de `I15`. Si la entrada queda sin señalar, corregir la validación en una revisión candidata y registrar su nuevo hash antes de sustituir el archivo público.
+**Control de entrada en Excel pendiente.** La copia de QA configura `showErrorMessage="1"` y `errorStyle="stop"` en las siete listas de estado y en `4 n8n esencial!E16:E22`. Abrir una copia descartable. Probar por separado la escritura y el pegado de una errata en `4 n8n esencial!B4` y `E17`. Conservar un `Aprobado` en `E16`. Anotar si Excel rechaza o señala cada entrada. Si algún caso pasa sin aviso, detener la propuesta de sustitución hasta corregirlo. Restaurar los valores válidos y repetir los tres casos de `I15`; la comparación local ya dio 0 %, 100 % y 50 %.
 
 ### Cuaderno
 
@@ -69,7 +70,7 @@ La exportación actual del maestro abre correctamente, tiene 14 páginas A4 y no
 3. Usar el [PDF candidato referenciado en #127](https://github.com/KatherineStehberg/ksl-orquestador/issues/127#issuecomment-7427054723) y cotejar su SHA-256 con la tabla. Para un PDF reexportado, registrar su hash y repetir el control de 14 páginas, render, texto y destino del enlace.
 4. Cargar los candidatos en una ubicación privada o de staging. No reemplazar todavía las URL públicas.
 5. Ingresar con un rol estudiante autorizado y descargar ambos candidatos.
-6. Abrir el workbook y ejecutar los tres casos de aceptación de `I15` en una copia descartable.
+6. Abrir el workbook y ejecutar los tres casos de aceptación de `I15` y el control de escritura y pegado en Excel, en una copia descartable.
 7. Abrir el PDF, recorrer las catorce páginas y abrir desde el enlace la actividad 56834. Con el rol estudiante autorizado, comprobar si la actividad ya registra el [ZIP ficticio de prueba](https://github.com/KatherineStehberg/ksl-orquestador/issues/127#issuecomment-7431314059). Si aún no hay entrega, subirlo una sola vez en la prueba privada. Volver a abrir la actividad y comprobar que MasterStudy muestre el archivo recibido.
 8. Registrar navegador, dispositivo, fecha, resultado, bytes y hashes obtenidos desde el LMS.
 9. Solo con los controles aprobados y autorización explícita, sustituir cada archivo conservando el nombre público.
@@ -80,11 +81,11 @@ La exportación actual del maestro abre correctamente, tiene 14 páginas A4 y no
 
 - [x] Autorización de Katherine registrada para la prueba privada.
 - [ ] Respaldo de ambos archivos públicos con hashes.
-- [ ] Workbook candidato: 21.116 bytes y hash esperado.
+- [ ] Workbook de QA: 21.370 bytes y hash esperado.
 - [ ] PDF candidato: 14 páginas A4, hash vigente y texto final correcto.
 - [ ] Prueba privada con rol estudiante.
 - [ ] Tres casos de `I15` aprobados.
-- [ ] Entradas fuera de lista en estado de módulo y resultado n8n rechazadas o señaladas; los tres casos válidos siguen conformes.
+- [ ] Entradas fuera de lista verificadas en Excel por escritura y pegado, tanto en estado de módulo como en resultado n8n.
 - [ ] Descarga del PDF y revisión de las catorce páginas aprobadas.
 - [ ] El rol estudiante abrió la actividad desde el PDF y se comprobó la recepción del ZIP ficticio.
 - [ ] Evidencia de escritorio y móvil registrada.
@@ -102,6 +103,7 @@ La exportación actual del maestro abre correctamente, tiene 14 páginas A4 y no
 | Navegador y dispositivo | |
 | Hash workbook descargado | |
 | Casos I15 | 0 % / 100 % / 50 % |
+| Escritura y pegado fuera de lista en Excel | Resultado por celda y tipo de entrada |
 | Hash PDF descargado | |
 | Páginas PDF | 14 |
 | Actividad 56834 y recepción del ZIP ficticio | |
