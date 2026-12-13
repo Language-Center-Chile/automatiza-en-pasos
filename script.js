@@ -6,39 +6,34 @@
   var toggle = document.querySelector(".nav__toggle");
   var menu = document.getElementById("nav-menu");
   if (toggle && menu) {
-    toggle.addEventListener("click", function () {
-      var open = menu.classList.toggle("is-open");
+    function setMenuOpen(open) {
+      menu.classList.toggle("is-open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
       toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    }
+
+    toggle.addEventListener("click", function () {
+      setMenuOpen(!menu.classList.contains("is-open"));
     });
-    // Cerrar el menú al tocar un enlace
-    menu.querySelectorAll("a").forEach(function (a) {
-      a.addEventListener("click", function () {
-        menu.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
+
+    menu.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        setMenuOpen(false);
       });
     });
-  }
 
-  /* ---------- Acordeón FAQ ---------- */
-  var items = document.querySelectorAll(".faq__item");
-  function setOpen(item, open) {
-    var btn = item.querySelector(".faq__q");
-    var panel = item.querySelector(".faq__a");
-    item.classList.toggle("is-open", open);
-    btn.setAttribute("aria-expanded", open ? "true" : "false");
-    panel.style.maxHeight = open ? panel.scrollHeight + "px" : null;
-  }
-  items.forEach(function (item) {
-    var btn = item.querySelector(".faq__q");
-    btn.addEventListener("click", function () {
-      var isOpen = item.classList.contains("is-open");
-      items.forEach(function (other) { if (other !== item) setOpen(other, false); });
-      setOpen(item, !isOpen);
+    toggle.parentElement.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && menu.classList.contains("is-open")) {
+        event.preventDefault();
+        setMenuOpen(false);
+        toggle.focus();
+      }
     });
-    // Estado inicial
-    if (item.classList.contains("is-open")) setOpen(item, true);
-  });
+
+    toggle.parentElement.classList.add("nav--interactive");
+    var header = toggle.closest(".site-header");
+    if (header) header.classList.add("site-header--interactive");
+  }
 
   /* ---------- Formulario "Solicitar información" (destino: correo) ---------- */
   // Decisión de Katherine (01-11-2026): las solicitudes llegan a contacto@languagecenterchile.com.
@@ -91,7 +86,12 @@
       }
 
       var mensaje = valor("mensaje");
-      if (mensaje.length > 1000) mensaje = mensaje.slice(0, 1000) + "…";
+      if (Array.from(mensaje).length > 1000) {
+        status.textContent = "Reduce tu mensaje a 1000 caracteres o menos para preparar el correo.";
+        status.classList.add("err");
+        form.elements.mensaje.focus();
+        return;
+      }
 
       var lineas = [
         "Hola, quiero recibir información sobre «Automatiza tu Negocio en 7 Pasos».",
@@ -107,9 +107,10 @@
         "Origen: " + origenCampana()
       ];
 
-      var enlace = "mailto:" + DESTINO +
+      var cuerpo = lineas.join("\n").replace(/\r\n|\r|\n/g, "\r\n");
+    var enlace = "mailto:" + DESTINO +
         "?subject=" + encodeURIComponent(ASUNTO) +
-        "&body=" + encodeURIComponent(lineas.join("\n"));
+        "&body=" + encodeURIComponent(cuerpo);
 
       status.textContent = "Se abrirá tu correo con la solicitud lista. Revísala y presiona Enviar. Si no se abre, escríbenos a " + DESTINO + ".";
       status.classList.add("ok");
