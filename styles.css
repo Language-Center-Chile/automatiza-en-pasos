@@ -259,7 +259,9 @@ section[id]{scroll-margin-top:84px;}
   width:100%;font-family:'Inter';font-size:14px;color:var(--ink);
   border:1.5px solid #dfe3e8;border-radius:12px;padding:11px 13px;background:#fff;transition:border-color .15s;
 }
-.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--orange);}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--orange);outline:3px solid var(--navy);outline-offset:2px;
+}
 .field textarea{resize:vertical;}
 .form__consent{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;margin:2px 0 14px;color:var(--muted);font-size:12.5px;line-height:1.5;}
 .form__consent input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--orange);}
