@@ -14,7 +14,7 @@ Un proceso es una secuencia de acciones que transforma una entrada en un resulta
 
 ## 00:59 · Inventario de procesos
 
-En la hoja 1 Diagnóstico anota entre tres y cinco procesos que realmente ocurran en tu negocio. Escribe acciones concretas, no departamentos. En vez de ventas, escribe registrar una consulta y asignar seguimiento. Para cada proceso estima cuántas veces ocurre por semana y cuántos minutos requiere cada vez. Usa registros existentes si los tienes. Si no, anota una estimación y márcala para verificarla. Utiliza datos ficticios o anonimizados. Pausa el video y completa el inventario.
+En la hoja 1 Diagnostico anota entre tres y cinco procesos que realmente ocurran en tu negocio. Escribe acciones concretas, no departamentos. En vez de ventas, escribe registrar una consulta y asignar seguimiento. Para cada proceso estima cuántas veces ocurre por semana y cuántos minutos requiere cada vez. Usa registros existentes si los tienes. Si no, anota una estimación y márcala para verificarla. Utiliza datos ficticios o anonimizados. Pausa el video y completa el inventario.
 
 ## 01:32 · Mapa del proceso actual
 
