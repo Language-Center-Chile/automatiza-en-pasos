@@ -1,0 +1,153 @@
+{
+  "name": "LC007 · Paso 4 · Clasificar consulta ficticia",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Manual Trigger",
+      "id": "a1b9684f-5707-4118-bb2a-f874dd7d7041",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Entrada ficticia",
+      "id": "08678e48-ba8b-4153-ad0e-7f467cf86747",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"lead_id\": \"DEMO-001\",\n  \"interes\": \"Curso\"\n}",
+        "options": {}
+      }
+    },
+    {
+      "name": "IF",
+      "id": "19c5e06d-465c-4cb3-b495-b7c42f348219",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e7f127a2-e95c-4bf5-962c-a45db004789d",
+              "leftValue": "={{ $json.lead_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "b6083288-fd97-4ffc-8ce1-ce0f25e192d1",
+              "leftValue": "={{ $json.interes }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Resultado válido",
+      "id": "fe54cc1f-3910-4588-b320-03db371d98bc",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        780,
+        -120
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"estado\": \"LISTO_PARA_REVISION\"\n}",
+        "options": {}
+      }
+    },
+    {
+      "name": "Revisión de dato",
+      "id": "2ac2e8b2-45f2-425d-9f8a-21b119979c7c",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        780,
+        120
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"estado\": \"DATO_INCOMPLETO\",\n  \"motivo\": \"Revisar entrada\"\n}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Entrada ficticia",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Entrada ficticia": {
+      "main": [
+        [
+          {
+            "node": "IF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF": {
+      "main": [
+        [
+          {
+            "node": "Resultado válido",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Revisión de dato",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}
