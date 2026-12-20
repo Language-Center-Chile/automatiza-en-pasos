@@ -4,7 +4,9 @@ Automatiza tu Negocio en 7 Pasos · Lección 56656
 
 **Transcripción para revisión.** Basada en el [WebVTT del video 06](https://drive.google.com/file/d/1Uas1Ufuvn4-EfyIpqNy4gK0BJP5UYdM8/view). Los títulos y la nota de práctica son ayudas de lectura. Falta cotejar voz y pantalla.
 
-**Antes de practicar** · Trabaja en una copia local sin conexión de red. El formulario apunta a un servicio externo con un marcador. El modo demo depende de que se cargue `script.js`. Si falta el archivo, el marcador cambió o no puedes aislar la copia, detente antes de pulsar el botón.
+**Práctica sin conexión** · Descarga [el simulador del Paso 6](lc007-practica-mvp-local.html) con el botón de descarga del archivo en GitHub y ábrelo en tu navegador. El simulador reúne la página, el estilo y el código en un único archivo. Si el código no carga, el botón queda desactivado. Usa solo los ejemplos ficticios.
+
+**Si revisas la página original del video** · Trabaja en una copia local sin conexión de red. El formulario apunta a un servicio externo con un marcador. El modo demo depende de que se cargue `script.js`. Si falta el archivo, el marcador cambió o no puedes aislar la copia, detente antes de pulsar el botón.
 
 ## 00:00.000 · Qué puede demostrar una copia local
 
@@ -58,12 +60,12 @@ Guarda capturas sin información real. No hagas merge, deploy ni conexión exter
 
 ## Práctica complementaria · ¿Qué demuestra cada aviso?
 
-En la copia aislada, usa los valores ficticios de la lectura en Nombre, Email y WhatsApp. Escribe «Consulta ficticia» en el campo opcional «Cuéntanos brevemente tu caso».
+En el simulador, usa los valores ficticios de la lectura en Nombre, Email y WhatsApp. Escribe «Consulta ficticia» en el campo opcional «Consulta (opcional)».
 
 | Prueba | Resultado esperado | Qué anotar |
 | --- | --- | --- |
 | Completa los tres campos obligatorios | Aparece «Formulario en modo demo» | Texto visible y si la página permanece en el formulario. |
-| Borra el nombre y vuelve a probar | Aparece «Revisa los campos obligatorios, por favor.» | Qué campo se señala y si el aviso permite corregirlo. |
+| Borra el nombre y vuelve a probar | Aparece «Revisa los campos obligatorios y el formato del email.» | Qué campo se señala y si el aviso permite corregirlo. |
 | El destino cambió o falta el script | Detén la práctica antes de pulsar el botón | Qué cambió en la copia, sin visitar el destino. |
 | Repite el primer caso en otra ventana sin conexión | Se reproduce el aviso de demostración | Versión de la copia y diferencias entre las dos ejecuciones. |
 
