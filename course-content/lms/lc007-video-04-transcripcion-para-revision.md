@@ -56,6 +56,10 @@ No marques Aprobado sin ejecutar y observar. Guarda el diagrama y las evidencias
 
 ## Práctica complementaria fuera de la locución
 
+**Primero construye tu flujo.** Después puedes comparar tus cinco nodos con el [archivo JSON de referencia](lc007-paso-04-practica-n8n.json). El archivo incluye el flujo completo. Los dos ejemplos de abajo cambian solo la entrada.
+
+Si tienes un entorno de práctica autorizado, descarga el archivo e impórtalo en un flujo nuevo y vacío. Antes de ejecutarlo, verifica que hay un disparador manual, una entrada, un IF y dos salidas de texto. Si aparecen otros nodos, se piden credenciales o la versión no reconoce los campos, detente. Mantén el flujo inactivo. Si solo lees el archivo, deja los casos en **No probado**.
+
 Copia un ejemplo a la vez en **JSON Output** de **Entrada ficticia**. Antes de ejecutar, anota qué salida esperas. Usa solo el flujo de práctica con disparador manual y sin conexiones externas.
 
 **1. Camino feliz** · Se espera `LISTO_PARA_REVISION` en la rama verdadera.
@@ -69,6 +73,8 @@ Copia un ejemplo a la vez en **JSON Output** de **Entrada ficticia**. Antes de e
 ```json
 {"lead_id": "DEMO-001", "interes": ""}
 ```
+
+**Comprobación adicional** · Con el interés en «Curso», vacía solo `lead_id`. Debes obtener `DATO_INCOMPLETO` y el motivo «Revisar entrada». Si el caso pasa por la rama verdadera, revisa que IF combine las dos condiciones con AND.
 
 **3. Evento duplicado** · Vuelve al primer ejemplo y ejecútalo dos veces. Se esperan dos resultados válidos porque el flujo no recuerda los identificadores anteriores.
 
