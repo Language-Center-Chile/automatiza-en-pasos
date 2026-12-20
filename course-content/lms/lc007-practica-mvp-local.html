@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; form-action 'none'; base-uri 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnóstico de práctica · Paso 6</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef4fb;color:#122f50;font:1rem/1.55 system-ui,sans-serif}
+main{max-width:44rem;margin:auto;padding:clamp(1rem,4vw,2rem)}
+header,section{border-radius:1rem;padding:clamp(1rem,4vw,2rem)}
+header{background:#103764;color:white}
+small{font-weight:bold;letter-spacing:.09em;color:#95e4ee}
+h1,h2{line-height:1.15;margin:.7rem 0}
+h1{font-size:clamp(1.7rem,6vw,2.6rem)}
+a{color:white;text-underline-offset:.25rem}
+section{background:white;margin:1rem 0;border:1px solid #c3d2e4}
+label{display:block;font-weight:bold;margin-top:1rem}
+input,textarea,button{display:block;width:100%;padding:.75rem;border:1px solid #637a93;border-radius:.45rem;font:inherit;color:inherit}
+button{background:#07559b;color:white;font-weight:bold;margin-top:1rem;cursor:pointer}
+button:disabled{background:#546476;cursor:default}
+:focus{outline:3px solid #e28a00;outline-offset:3px}
+#form-status{padding:.8rem;background:#e0f6fa;border-left:4px solid #087085}
+</style>
+</head>
+<body>
+<main>
+<header>
+<small>PASO 06 · PRÁCTICA LOCAL</small>
+<h1>¿Qué tarea repetirías menos?</h1>
+<p>Ensaya una solicitud de diagnóstico para un negocio ficticio. Esta página no envía ni guarda respuestas.</p>
+<a href="#diagnostico">Quiero automatizar mi negocio</a>
+</header>
+<section id="diagnostico" tabindex="-1">
+<h2>Prueba el formulario</h2>
+<p>Usa solo los ejemplos ficticios. Primero deja el nombre vacío y observa qué ocurre. Luego completa los tres campos obligatorios y vuelve a probar.</p>
+<form id="lead-form" action="#REEMPLAZAR_ID" autocomplete="off" novalidate>
+<fieldset disabled style="border:0;margin:0;padding:0;min-width:0">
+<label>Nombre<input name="nombre" required placeholder="Demo Persona"></label>
+<label>Email<input name="email" type="email" required placeholder="demo@example.test"></label>
+<label>WhatsApp<input name="whatsapp" type="tel" required placeholder="+56 9 0000 0000"></label>
+<label>Consulta (opcional)<textarea name="mensaje" rows="2" placeholder="Consulta ficticia"></textarea></label>
+<button disabled type="submit">Probar sin enviar</button>
+</fieldset>
+<p role="status" id="form-status">Práctica inactiva. Si este aviso permanece, revisa que JavaScript esté habilitado.</p>
+</form>
+</section>
+<p><strong>Para tu hoja MVP</strong> · Registra el resultado de ambos intentos. Repite el caso válido y explica por qué dos avisos no demuestran que el sistema evite duplicados.</p>
+</main>
+<script>
+const form = document.querySelector('#lead-form');
+const notice = document.querySelector('#form-status');
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (!form.checkValidity()) {
+    notice.textContent = 'Revisa los campos obligatorios y el formato del email.';
+    form.reportValidity();
+    return;
+  }
+  notice.textContent = 'Formulario en modo demo. Los datos son válidos para la práctica. No se envió la consulta.';
+});
+form.querySelector('fieldset').disabled = false;
+form.querySelector('button').disabled = false;
+notice.textContent = 'Listo para practicar sin envío.';
+</script>
+</body>
+</html>
