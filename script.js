@@ -94,7 +94,7 @@
       }
 
       var lineas = [
-        "Hola, quiero recibir información sobre «Automatiza tu Negocio en 7 Pasos».",
+        "Hola, escribo desde la página de Automatiza tu Negocio en 7 Pasos.",
         "",
         "Nombre: " + valor("nombre"),
         "Correo: " + valor("email"),
@@ -103,7 +103,7 @@
         "Interés: " + (valor("plan_interes") || "—"),
         "Proceso que me gustaría automatizar: " + (mensaje || "—"),
         "",
-        "Consentimiento: autorizo el uso de estos datos solo para responder esta solicitud y dar seguimiento sobre el programa.",
+        "Consentimiento: autorizo el uso de estos datos solo para responder esta solicitud y dar seguimiento a la consulta elegida.",
         "Origen: " + origenCampana()
       ];
 
@@ -117,4 +117,18 @@
       window.location.href = enlace;
     });
   }
+})();
+
+(function () {
+  const minutes = document.querySelector("#minutes");
+  const output = document.querySelector("#estimate-result");
+  if (!minutes || !output) return;
+  const format = new Intl.NumberFormat("es-CL", {maximumFractionDigits: 1});
+  function refresh() {
+    const value = minutes.valueAsNumber;
+    output.value = value + " min al día ≈ " + format.format(value * 22 / 60) + " h al mes";
+  }
+  minutes.addEventListener("input", refresh);
+  document.querySelector("#time-controls").hidden = false;
+  refresh();
 })();
