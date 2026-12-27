@@ -376,3 +376,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   html{scroll-behavior:auto;}
   *{transition:none!important;}
 }
+
+/* Ejercicio de tiempo del primer paso */
+.estimate{background:var(--blue-tint);border-radius:26px;padding:clamp(20px,3vw,32px);color:var(--navy);min-width:0;}
+.estimate h2{font-size:1.45rem;line-height:1.2;margin-bottom:12px;}
+.estimate p,.estimate small{display:block;color:var(--ink);line-height:1.55;}
+.estimate label{display:block;margin-top:16px;font-size:.9rem;font-weight:700;}
+.estimate input{display:block;width:100%;height:44px;accent-color:var(--orange-dark);cursor:pointer;}
+.estimate output{display:block;font-size:1.25rem;font-weight:800;margin:10px 0;}
+.hero__cta{flex-wrap:wrap;}
+.hero__copy{min-width:0;}
+.form__fallback,.section__sub{overflow-wrap:anywhere;}

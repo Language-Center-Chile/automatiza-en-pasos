@@ -26,7 +26,7 @@
       <a href="#metodo">El método</a>
       <a href="#ruta">La ruta</a>
       <a href="#faq">Preguntas</a>
-      <a class="btn btn--ghost btn--sm" href="#diagnostico">Solicitar información</a>
+      <a class="btn btn--ghost btn--sm" href="https://languagecenterchile.com/courses-page/automatiza-tu-negocio-en-7-pasos/">Ver curso</a>
     </nav>
   </div>
 </header>
@@ -42,17 +42,21 @@
       <p class="lead">Aprende a identificar las tareas que repites cada semana, elegir cuál automatizar primero y diseñar tu primer flujo con IA y automatización.</p>
       <p>Puedes empezar por identificar y ordenar tu proceso, aunque no tengas experiencia técnica.</p>
       <div class="hero__cta">
-        <a class="btn btn--primary" href="#diagnostico">Solicitar información</a>
+        <a class="btn btn--primary" href="https://languagecenterchile.com/courses-page/automatiza-tu-negocio-en-7-pasos/">Ver curso en el aula virtual</a>
+        <a class="btn btn--ghost" href="#diagnostico">Consultar por implementación</a>
       </div>
-      <p class="microcopy"><svg class="ico-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Consulta sin cobro · condiciones vigentes por correo</p>
+      <p class="microcopy"><svg class="ico-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Revisa el temario antes de elegir. Consultar es gratis.</p>
     </div>
-    <div class="hero__media" aria-hidden="true">
-      <div class="hero__illu">
-        <span class="hero__illu-ico">
-          <svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="4"/><path d="M12 8V5M12 5a1.4 1.4 0 1 0 0-2.8A1.4 1.4 0 0 0 12 5Z"/><circle cx="9" cy="13.5" r="1.1"/><circle cx="15" cy="13.5" r="1.1"/><path d="M2 12.5v3M22 12.5v3"/></svg>
-        </span>
+    <aside class="hero__media estimate" aria-labelledby="estimate-title">
+      <h2 id="estimate-title">¿Cuánto tiempo podrías recuperar?</h2>
+      <p>Piensa en una tarea diaria, como registrar consultas. Descuenta el tiempo de revisión.</p>
+      <div id="time-controls" hidden>
+        <label for="minutes">Minutos que ahorrarías al día</label>
+        <input id="minutes" type="range" min="0" max="120" step="5" value="30">
       </div>
-    </div>
+      <output for="minutes" id="estimate-result">30 min al día ≈ 11 h al mes</output>
+      <small>Ejemplo con 22 días de trabajo. El tiempo disponible no garantiza ahorro de dinero.</small>
+    </aside>
   </div>
   <div class="wave"><svg viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0,26 C360,40 720,14 1080,28 C1240,34 1340,22 1440,28 L1440,44 L0,44 Z" fill="var(--sand)"/></svg></div>
 </section>
@@ -150,7 +154,7 @@
   <div class="container">
     <h2 class="section__title section__title--sm">¿Tu equipo necesita ordenar procesos antes de automatizar?</h2>
     <p class="section__sub">Si representas a una empresa y te interesa un diagnóstico o acompañamiento, cuéntanos tu caso al solicitar información.</p>
-    <a class="btn btn--primary" href="#diagnostico">Solicitar información</a>
+    <a class="btn btn--primary" href="#diagnostico">Consultar por mi empresa</a>
   </div>
   <div class="wave"><svg viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0,26 C360,40 720,14 1080,28 C1240,34 1340,22 1440,28 L1440,44 L0,44 Z" fill="var(--navy)"/></svg></div>
 </section>
@@ -159,9 +163,9 @@
   <span class="blob blob--org" aria-hidden="true"></span>
   <span class="blob blob--blue" aria-hidden="true"></span>
   <div class="container">
-    <h2 class="cta-final__title">Pasa de “sé que debería automatizar” a una ruta concreta.</h2>
-    <p class="cta-final__sub">Cuéntanos qué proceso de tu negocio te gustaría automatizar primero.</p>
-    <div class="cta-final__btns"><a class="btn btn--primary" href="#diagnostico">Solicitar información</a></div>
+    <h2 class="cta-final__title">Explora los siete pasos en el aula virtual</h2>
+    <p class="cta-final__sub">Consulta el programa en Language Center Chile. Para entrar a las lecciones, inicia sesión con tu cuenta de estudiante.</p>
+    <div class="cta-final__btns"><a class="btn btn--primary" href="https://languagecenterchile.com/courses-page/automatiza-tu-negocio-en-7-pasos/">Ver curso en el aula virtual</a></div>
     <p class="cta-final__micro">Solicitud de información · sin cobro</p>
   </div>
   <div class="wave"><svg viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0,26 C360,40 720,14 1080,28 C1240,34 1340,22 1440,28 L1440,44 L0,44 Z" fill="var(--cream)"/></svg></div>
@@ -170,8 +174,8 @@
 <!-- ============ DIAGNOSTICO (FORM) ============ -->
 <section class="section section--cream" id="diagnostico">
   <div class="container container--narrow">
-    <h2 class="section__title section__title--sm center">Solicita información.</h2>
-    <p class="section__sub">Completa el formulario: se abrirá tu correo con la solicitud lista para enviar a contacto@languagecenterchile.com. Te responderemos con las condiciones vigentes.</p>
+    <h2 class="section__title section__title--sm center">Conversemos sobre tu proyecto</h2>
+    <p class="section__sub">Prepara un correo para contacto@languagecenterchile.com y envíalo desde tu aplicación de correo. Esta consulta no te inscribe en el curso. Evita incluir datos de clientes.</p>
 
     <!--
       FORMULARIO "SOLICITAR INFORMACIÓN" — destino decidido por Katherine el 01-11-2026: correo contacto@languagecenterchile.com.
@@ -201,25 +205,26 @@
           </select>
         </label>
       </div>
-      <label class="field"><span>Plan de interés</span>
+      <label class="field"><span>¿Qué necesitas?</span>
         <select name="plan_interes">
           <option value="">Selecciona…</option>
-          <option>Pro</option>
-          <option>Empresa</option>
+          <option>Información del curso</option>
+          <option>Implementación para mi negocio</option>
+          <option>Formación para mi equipo</option>
           <option>Aún no lo sé</option>
         </select>
       </label>
       <label class="field"><span>Cuéntanos brevemente tu caso <em>(opcional, hasta 1000 caracteres)</em></span><textarea name="mensaje" rows="3" placeholder="¿Qué proceso te gustaría automatizar?"></textarea></label>
       <label class="form__consent">
         <input type="checkbox" name="consentimiento_contacto" value="si" required>
-        <span>Autorizo a Language Center Chile a usar estos datos únicamente para responder mi solicitud y dar seguimiento relacionado con el programa. Esto no autoriza publicidad ni cobros.</span>
+        <span>Autorizo a Language Center Chile a usar estos datos únicamente para responder mi solicitud y dar seguimiento a la consulta elegida. Esto no autoriza publicidad ni cobros.</span>
       </label>
       <details class="form__privacy" id="form-privacy-note">
         <summary id="privacidad-consulta">Cómo usaremos tus datos</summary>
         <p>Usaremos tu nombre y correo —y los datos opcionales que entregues— para responder esta solicitud y continuar la conversación sobre el programa.</p>
         <p>Este formulario no envía datos por sí mismo: abre tu programa de correo con el mensaje listo y tú decides si lo envías. No enviaremos estos datos a analítica ni los usaremos para cobrar. Puedes solicitar acceso, corrección o eliminación escribiendo a <a href="mailto:contacto@languagecenterchile.com">contacto@languagecenterchile.com</a>.</p>
       </details>
-      <button type="submit" class="btn btn--primary btn--block">Solicitar información</button>
+      <button type="submit" class="btn btn--primary btn--block">Preparar correo</button>
       <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
       <p class="form__fallback">¿No se abrió tu correo? Escríbenos a <a href="mailto:contacto@languagecenterchile.com?subject=%5BAutomatiza%207%20Pasos%5D%20Solicitud%20de%20informaci%C3%B3n">contacto@languagecenterchile.com</a>.</p>
     </form>
@@ -241,7 +246,7 @@
     </nav>
   </div>
   <div class="container footer__bottom">
-    <p class="footer__legal">© 2026 Language Center Chile · Términos · <a href="#privacidad-consulta">Privacidad</a></p>
+    <p class="footer__legal">© 2026 Language Center Chile · <a href="#privacidad-consulta">Privacidad</a></p>
   </div>
 </footer>
 
