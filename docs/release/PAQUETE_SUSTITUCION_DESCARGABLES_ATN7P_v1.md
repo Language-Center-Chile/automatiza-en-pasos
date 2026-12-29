@@ -65,6 +65,21 @@ La exportación actual del maestro abre correctamente, tiene 14 páginas A4 y no
 
 **Actualización editorial del 12 de diciembre.** La [copia revisable con el Paso 4 sincronizado](https://docs.google.com/document/d/13o-27hEvb_61PFdQ7ASZeOm0pro96_LdUHkrbdvSjDg/edit) está vinculada al [PR borrador #74](https://github.com/Language-Center-Chile/automatiza-en-pasos/pull/74). El PDF de la tabla sigue vigente para la prueba privada ya autorizada. Si Katherine aprueba la copia como maestro, el responsable editorial debe exportar un PDF nuevo, verificar las opciones del Paso 4, confirmar que el enlace sigue apuntando a la actividad 56834, y actualizar el enlace, los bytes y el SHA-256 de la tabla. Antes de la entrega, el responsable LMS repite la prueba con el nuevo PDF.
 
+### Cuaderno rellenable de Josué — candidato alternativo, no sustituye el baseline
+
+El [QA con rol estudiante del 28 de diciembre](https://github.com/KatherineStehberg/ksl-orquestador/issues/24#issuecomment-8158905745) constató que el PDF servido no era rellenable. El [primer QA del candidato interactivo](https://github.com/KatherineStehberg/ksl-orquestador/issues/24#issuecomment-8162118909) verificó el guardado de una respuesta. El 29 de diciembre se amplió la comprobación a todo el formulario, en copias locales y sin modificar el original.
+
+| Identificación y prueba | Resultado |
+|---|---|
+| `Cuaderno-AN7P-rellenable-PARA-REVISION.pdf` | 173.155 bytes; 23 páginas; SHA-256 `dac132ae1b9daa60ff4a43c1303d5575961162edd0fc7cd61c647855e7b5da3b`. MD5 coincide con Drive. |
+| Guardar, reabrir, cambiar y volver a reabrir (pypdf 6.21.4) | 111/111 campos por ciclo (48 de texto con tildes y 63 grupos de opciones). En los 293 controles visuales se confirmó la correspondencia con el valor guardado y, en los grupos, una sola opción seleccionada. |
+| Comprobación visual de muestra | La página 21 renderizada con Poppler muestra las selecciones del segundo ciclo. Las selecciones fueron sintéticas; no son una pauta docente. |
+| Cierre | Una sola entrega ZIP y vínculo a la actividad 56834 en la última página; no se abrió ni se envió un archivo. |
+
+**Bloqueo editorial:** el Paso 7 indica «[POR CONFIRMAR]» y propone 14/20. **Decisión de Katherine: confirmar si 14/20 será el umbral del Paso 7**. No inferirlo del 80 % de los quizzes del LMS: son instrumentos distintos. El candidato no se distribuye con la nota interna. Si se regenera, actualizar tamaño y SHA-256 y repetir el guardado de los campos, la revisión visual y el cotejo del enlace.
+
+**Prueba pendiente con rol estudiante, únicamente en el entorno privado autorizado:** descargar una copia de la versión regenerada en lugar de escribir en la previsualización; completar un campo de texto y un grupo de opciones con datos ficticios; guardar localmente, cerrar y volver a abrir. Repetir en escritorio y móvil anotando visor, versión y persistencia; si un visor no conserva los cambios, indicar un visor alternativo verificado y repetir. Incluir solo la copia ficticia guardada en el ZIP de prueba y seguir el paso 7 de la secuencia para comprobar recepción sin duplicar una entrega previa. Hasta contar con esa evidencia, el estado es `QA_LOCAL_CONFORME / QA_LMS_PENDIENTE`. No cambiar el baseline de 14 páginas para la prueba ya documentada ni reemplazar los descargables públicos.
+
 ## Secuencia autorizable y reversible
 
 1. Usar el baseline con la [autorización ya registrada para la prueba privada](https://github.com/KatherineStehberg/ksl-orquestador/issues/127#issuecomment-7428549346). El responsable LMS confirma que puede entrar al curso o a su copia de prueba con la cuenta de estudiante matriculada y autorizada antes de realizar cualquier carga.
