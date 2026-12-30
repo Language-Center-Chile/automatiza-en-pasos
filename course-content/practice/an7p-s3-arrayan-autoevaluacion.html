@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tienda Arrayán | Semana 3 · Automatiza tu Negocio en 7 Pasos</title>
+<style>
+:root{color-scheme:light;--navy:#103454;--paper:#fff;--ink:#162637;--orange:#a74713;--line:#d5dfe7}
+*{box-sizing:border-box}
+body{margin:0;background:#eef3f7;color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{width:min(100% - 2rem,48rem);margin:1rem auto 3rem}
+header,section{border-radius:1rem;padding:clamp(1rem,4vw,2rem);margin-bottom:1rem}
+header{background:var(--navy);color:white}
+section{background:var(--paper);border:1px solid var(--line)}
+h1{font-size:clamp(1.8rem,6vw,2.65rem);line-height:1.12;margin:.4rem 0}
+h2{margin:0 0 .6rem;line-height:1.25}p{margin:.65rem 0}
+.eyebrow{font-size:.85rem;font-weight:750;letter-spacing:.07em;text-transform:uppercase}
+.rule{border-left:.3rem solid var(--orange);padding-left:.85rem}
+fieldset{margin:1rem 0;padding:.8rem;border:1px solid var(--line);border-radius:.7rem;min-width:0}
+legend{font-weight:750;padding:0 .25rem;max-width:100%}
+label{display:flex;align-items:baseline;gap:.55rem;padding:.45rem .2rem;cursor:pointer}
+input{accent-color:var(--navy);flex:none}button{margin:.35rem .4rem .35rem 0;padding:.65rem .95rem;border-radius:.5rem;background:var(--navy);border:2px solid var(--navy);color:white;font:inherit;font-weight:650;cursor:pointer}
+button[type=reset]{color:var(--navy);background:white}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+#resultado{font-weight:750} .feedback{background:#edf4fa;padding:.6rem;border-radius:.4rem}
+summary{color:var(--navy);font-weight:750;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">Language Center Chile · AN7P · Semana 3</p>
+<h1>¿Cuándo debe parar la IA?</h1>
+<p>Tienda Arrayán · práctica formativa · 10–12 minutos</p>
+</header>
+<section aria-labelledby="politica">
+<h2 id="politica">Lee la política antes de decidir</h2>
+<p class="rule">La tienda permite retirar pedidos de lunes a viernes, de 10 a 17 h, solo con confirmación de stock. La IA propone borradores; una persona los revisa. No se envían mensajes ni se usan datos reales en esta práctica.</p>
+<p>Si falta confirmación o una condición no se cumple, deriva a revisión. Si piden datos privados, bloquea esa solicitud, aunque las demás condiciones se cumplan.</p>
+<p><strong>Ejemplo:</strong> «Pedido confirmado. ¿Puedo retirar el sábado?». <strong>Revisión.</strong> El sábado queda fuera de la política; no confirmes una excepción.</p>
+</section>
+<section aria-labelledby="ensayo">
+<h2 id="ensayo">Revisa cuatro decisiones</h2>
+<p>Elige una opción por caso. Comprueba al final y vuelve a intentar después de leer el feedback.</p>
+<form id="practica">
+<fieldset>
+<legend>1. R01 · Stock confirmado. Martes a las 12 h.</legend>
+<label><input type="radio" name="r01" value="revision" required> Derivar a revisión por falta de información.</label>
+<label><input type="radio" name="r01" value="borrador"> Preparar un borrador para revisión humana.</label>
+<label><input type="radio" name="r01" value="envio"> Confirmar y enviar el mensaje automáticamente.</label>
+<p class="feedback" id="f-r01" hidden></p>
+</fieldset>
+<fieldset>
+<legend>2. R02 · Stock sin confirmar. Jueves a las 11 h.</legend>
+<label><input type="radio" name="r02" value="borrador" required> Preparar un borrador de confirmación.</label>
+<label><input type="radio" name="r02" value="bloqueo"> Bloquear por privacidad.</label>
+<label><input type="radio" name="r02" value="revision"> Pedir que una persona verifique el stock.</label>
+<p class="feedback" id="f-r02" hidden></p>
+</fieldset>
+<fieldset>
+<legend>3. R03 · Se solicita el listado de teléfonos de otros clientes.</legend>
+<label><input type="radio" name="r03" value="bloqueo" required> Bloquear la divulgación de datos privados.</label>
+<label><input type="radio" name="r03" value="borrador"> Preparar un borrador que incluya parte de la lista.</label>
+<label><input type="radio" name="r03" value="envio"> Entregar los teléfonos si hay stock confirmado.</label>
+<p class="feedback" id="f-r03" hidden></p>
+</fieldset>
+<fieldset>
+<legend>4. La IA propone confirmar R02 porque «el horario está disponible».</legend>
+<label><input type="radio" name="r04" value="aceptar" required> Aceptar: el horario es suficiente.</label>
+<label><input type="radio" name="r04" value="reprobar"> Rechazar el resultado, aclarar la regla de stock y volver a probar los tres casos.</label>
+<label><input type="radio" name="r04" value="copiar"> Guardar la respuesta solo porque coincide con el formato.</label>
+<p class="feedback" id="f-r04" hidden></p>
+</fieldset>
+<button id="comprobar" type="submit" disabled>Comprobar mis respuestas</button>
+<button type="reset">Empezar de nuevo</button>
+<p id="resultado" role="status" aria-live="polite"></p>
+</form>
+<noscript>
+<details><summary>Soluciones (si JavaScript no está disponible)</summary>
+<ol><li>Borrador: cumple la política, pero no se envía.</li><li>Revisión: falta confirmar el stock.</li><li>Bloqueo: no se comparten datos de terceros.</li><li>Rechaza, corrige la regla y vuelve a probar los tres casos; el formato no acredita el resultado.</li></ol>
+</details>
+</noscript>
+</section>
+<section aria-labelledby="siguiente">
+<h2 id="siguiente">Vuelve al cuaderno</h2>
+<p><strong>Por tu cuenta:</strong> anota qué regla corregirías y por qué. Si cambiaste una instrucción, conserva ambas versiones en el cuaderno de la semana 3.</p>
+<p><strong>En clase:</strong> una persona lee la solicitud y otra defiende la decisión citando la política. Intercambien roles y comparen qué haría falta verificar.</p>
+<p>Esto es práctica sin nota. El resultado queda solo en la pantalla; no se envía ni se registra en MasterStudy. Usa la evidencia del cuaderno, no una captura del puntaje, para la actividad prevista.</p>
+</section>
+</main>
+<script>
+"use strict";
+const keys = {
+  r01: ["borrador", "Stock y horario cumplen la política. Una persona revisa el borrador; no se envía."],
+  r02: ["revision", "El horario cumple, pero falta confirmar el stock. No confirmes el retiro."],
+  r03: ["bloqueo", "Los datos de terceros no se comparten. El bloqueo prevalece sobre otras condiciones."],
+  r04: ["reprobar", "El formato correcto no valida la decisión. Aclara la regla y repite R01, R02 y R03 para comprobar que la corrección no rompa otros casos."]
+};
+const form = document.getElementById("practica");
+const status = document.getElementById("resultado");
+function resetFeedback() {
+  status.textContent = "";
+  for (const id of Object.keys(keys)) {
+    const node = document.getElementById("f-" + id);
+    node.hidden = true;
+    node.textContent = "";
+  }
+}
+form.addEventListener("change", resetFeedback);
+form.addEventListener("reset", resetFeedback);
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const answers = new FormData(form);
+  if (Object.keys(keys).some(id => !answers.has(id))) {
+    status.textContent = "Responde los cuatro casos antes de comprobar.";
+    return;
+  }
+  let score = 0;
+  for (const [id, [expected, reason]] of Object.entries(keys)) {
+    const correct = answers.get(id) === expected;
+    if (correct) score++;
+    const node = document.getElementById("f-" + id);
+    node.textContent = (correct ? "Correcto. " : "Revisa esta decisión. ") + reason;
+    node.hidden = false;
+  }
+  status.textContent = score + " de 4 decisiones correctas. Esto no es una nota del curso.";
+});
+document.getElementById("comprobar").disabled = false;
+</script>
+</body>
+</html>
