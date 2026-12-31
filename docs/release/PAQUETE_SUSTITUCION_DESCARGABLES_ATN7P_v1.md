@@ -4,7 +4,7 @@ Producto: **Automatiza tu Negocio en 7 Pasos**
 
 Estado: **PREPARADO PARA PRUEBA PRIVADA — NO PUBLICAR**
 
-Fecha de corte: **11 de diciembre de 2026**
+Fecha de corte: **31 de diciembre de 2026**
 
 ## Propósito
 
@@ -56,6 +56,30 @@ Resultados de aceptación:
 | Un `Aprobado`, un `Fallido`, un `No aplica` y cuatro `No probado` | 50 % |
 
 **Control de entrada en Excel pendiente.** La copia de QA configura `showErrorMessage="1"` y `errorStyle="stop"` en las siete listas de estado y en `4 n8n esencial!E16:E22`. Abrir una copia descartable. Probar por separado la escritura y el pegado de una errata en `4 n8n esencial!B4` y `E17`. Conservar un `Aprobado` en `E16`. Anotar si Excel rechaza o señala cada entrada. Si algún caso pasa sin aviso, detener la propuesta de sustitución hasta corregirlo. Restaurar los valores válidos y repetir los tres casos de `I15`; la comparación local ya dio 0 %, 100 % y 50 %.
+
+### Workbook S4 v02 — candidato de la malla beta, distinto del XLSX histórico
+
+La [entrega del 30 de diciembre](https://github.com/KatherineStehberg/ksl-orquestador/issues/127#issuecomment-8228484833) incorporó la corrección en el XLSM maestro de **Semana 4**. El XLSX de la tabla conserva su papel de control histórico; **no** usar su resultado inicial de 0 % para evaluar S4 ni presentarlo como la versión de la beta.
+
+| Identidad del candidato S4 | Valor |
+|---|---|
+| Nombre | `Automatiza_tu_Negocio_7_Pasos_Workbook_S4_QA_v02_REVISAR.xlsm` |
+| Bytes | 54.266 |
+| SHA-256 | `bc8e745fb471b2561226083f4128578bfc31844da0aa08f732deb4380366a752` |
+| MD5 cotejado con Drive | `bffddf4bbe9d5661dfb242b3f703339a` |
+
+**QA independiente · 31 de diciembre.** El original de 54.809 bytes y el candidato tienen 35 partes ZIP íntegras. Solo cambia `xl/worksheets/sheet5.xml`; reponer el fragmento de I15 reproduce el XML original byte por byte. El valor guardado en I15 es «No calculable». No existe `vbaProject`. No se ejecutaron macros ni se abrió Excel. La comprobación independiente de la regla dio 6/6; el recálculo previo en LibreOffice consta en la entrega de origen.
+
+| Valores en E16:E22 de «4 n8n esencial» | I15 esperado en S4 |
+|---|---|
+| Todo vacío | No calculable |
+| Solo `No probado` y `No aplica` | No calculable |
+| Solo una errata y blancos (control de dato inválido) | No calculable |
+| Un `Fallido` y un `No aplica` | 0 % |
+| Un `Aprobado` y un `No probado` | 100 % |
+| Un `Aprobado`, un `Fallido` y una errata | 50 % |
+
+**Aceptación pendiente.** En una copia descartable, cotejar tamaño y hash, comprobar los seis casos en Excel y verificar el guardado y el desplegable en el visor que usará el alumno. Ensayar la errata también por pegado; si la interfaz la permite, registrar esa limitación y no marcar el archivo como aprobado. No cambiar extensión mediante renombrado: si se requiere un XLSX, producirlo explícitamente en una copia privada y revisar las nueve hojas, las listas, los seis casos y el nuevo hash antes de usarlo. El 100 % no sustituye evidencia de ejecución; una simulación en papel se rotula como tal. Registrar el resultado en la matriz existente de Semana 4. No reemplazar la URL pública ni modificar el paquete histórico.
 
 ### Cuaderno
 
@@ -119,7 +143,7 @@ El [QA con rol estudiante del 28 de diciembre](https://github.com/KatherineStehb
 | Rol | Estudiante autorizado |
 | Navegador y dispositivo | |
 | Hash workbook descargado | |
-| Casos I15 | 0 % / 100 % / 50 % |
+| Casos I15 | Registrar versión: XLSX histórico (tres casos) o XLSM S4 v02 (seis casos) |
 | Escritura y pegado fuera de lista en Excel | Resultado por celda y tipo de entrada |
 | Hash PDF descargado | |
 | Páginas PDF | 14 |
