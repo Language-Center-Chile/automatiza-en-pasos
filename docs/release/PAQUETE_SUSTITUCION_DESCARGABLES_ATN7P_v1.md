@@ -4,7 +4,7 @@ Producto: **Automatiza tu Negocio en 7 Pasos**
 
 Estado: **PREPARADO PARA PRUEBA PRIVADA — NO PUBLICAR**
 
-Fecha de corte: **31 de diciembre de 2026**
+Fecha de corte: **1 de enero de 2027**
 
 ## Propósito
 
@@ -80,6 +80,25 @@ La [entrega del 30 de diciembre](https://github.com/KatherineStehberg/ksl-orques
 | Un `Aprobado`, un `Fallido` y una errata | 50 % |
 
 **Aceptación pendiente.** En una copia descartable, cotejar tamaño y hash, comprobar los seis casos en Excel y verificar el guardado y el desplegable en el visor que usará el alumno. Ensayar la errata también por pegado; si la interfaz la permite, registrar esa limitación y no marcar el archivo como aprobado. No cambiar extensión mediante renombrado: si se requiere un XLSX, producirlo explícitamente en una copia privada y revisar las nueve hojas, las listas, los seis casos y el nuevo hash antes de usarlo. El 100 % no sustituye evidencia de ejecución; una simulación en papel se rotula como tal. Registrar el resultado en la matriz existente de Semana 4. No reemplazar la URL pública ni modificar el paquete histórico.
+
+### Workbook v04 de alumno — cotejo de la exportación y del archivo montado
+
+El [registro de montaje del 1 de enero](https://github.com/KatherineStehberg/ksl-orquestador/issues/127#issuecomment-8272466420) identifica al medio WP 58017 como la v04 elegida y preserva el medio anterior 56728. El [registro posterior](https://github.com/KatherineStehberg/ksl-orquestador/issues/127#issuecomment-8272799825) informa que se retiraron los ocho enlaces alternativos al workbook antiguo de Drive. Son evidencias del operador; aquí no se verificó el descargable de MasterStudy ni la vista con rol estudiante.
+
+| Artefacto cotejado sin tocar originales | Huella SHA-256 |
+|---|---|
+| v03 de Drive, respaldo con nueve hojas | `b4973223387cc99a6ae8571b37607c264005c2c9bd14d47c2292dbf1a211fec4` |
+| Exportación XLSX del Google Sheet v04, 1 de enero de 2027 | `47c15acc71b4f09bd36ec63bb3b157d1c86c731a4e1c3c871908fd26a59839ca` |
+| Medio WP 58017 según reporte | `089a2494…c467ee` (abreviado; obtener hash completo del descargable) |
+
+**Resultado del cotejo local (OpenXML/openpyxl).** Se abren los dos ZIP íntegros. En las ocho hojas compartidas coinciden todos los valores no vacíos y las 38 fórmulas por celda. I15 conserva la fórmula y el resultado guardado «No calculable». La exportación v04 no contiene la hoja «Fuentes», relaciones externas ni URLs detectadas de Drive/Docs/GitHub en XML; el texto no vacío usa tamaños 14/18. Se conservan los rangos de las 20 validaciones, pero no todos sus atributos: en `1 Diagnostico`, B8:B15, C8:C15 y D8:F15 pasaron de entero a decimal al exportar; las 20 validaciones permiten blancos y ocho omiten el `errorStyle="stop"` explícito. Una omisión en XML no prueba por sí sola que Excel acepte una errata. La huella de la exportación no coincide con la reportada para el medio WP; **no extrapolar estas diferencias al archivo servido ni sustituirlo con esta exportación**.
+
+**Prueba de aceptación pendiente, con rol estudiante autorizado:**
+
+1. Descargar desde la ficha y una lección representativa (Semana 4, 56654); comprobar que las dos copias tengan el mismo hash completo y que se trate del medio 58017. Registrar navegador y dispositivo. Si difieren o aparece el enlace antiguo de Drive, conservar evidencia y marcar la ruta como pendiente.
+2. Trabajar en copia descartable en Excel de escritorio. Probar frecuencias `3` y `3,5` (B8), minutos `20` y `1441` (C8) y puntajes `4`, `2,5` y `6` (D8). Registrar si los valores fraccionarios o fuera de rango se aceptan sin aviso; el contrato de referencia v03 define enteros acotados. No prometer rechazo sin observarlo.
+3. Probar por escritura y pegado una errata de estado en B4 y E16:E22 de la hoja 4. Ejecutar los seis casos de I15 de S4, cerrar y reabrir la copia guardada; repetir un caso de entrada y persistencia en el visor móvil del piloto. Si se aceptan valores inválidos sin aviso, no cerrar QA: corregir en una copia y volver a probar antes de proponer reemplazo. No efectuar reversa ni publicar desde esta revisión.
+4. Registrar resultados en la matriz existente y dejar por separado el QA del PDF y la recepción de la entrega final. Este control no valida cobros, checkout ni matrículas.
 
 ### Cuaderno
 
