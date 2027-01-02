@@ -2,23 +2,30 @@
 
 **Producto:** Automatiza tu Negocio en 7 Pasos  
 **Audiencia:** estudiantes con acceso confirmado  
-**Versión:** 0.1 — PARA REVISIÓN  
+**Versión:** 0.2 — PARA REVISIÓN  
 **Estado:** `BLOQUEADO_CONFIGURACION`  
 
 > Esta guía queda lista para cargar en el LMS privado cuando se confirmen el canal de soporte y el plazo de primera respuesta. Los campos entre `{{llaves}}` no deben publicarse sin completar y probar.
 
-## Empieza aquí
+## Empieza aquí: acceso de testers
 
-Tu acceso al curso debe llegar después de una compra confirmada o de una invitación autorizada para el piloto. Para comenzar:
+El piloto por invitación es gratuito. Registrarte en el formulario o recibir una invitación a la reunión no significa que tu aula ya esté habilitada. Espera la confirmación de acceso del equipo antes de intentar entrar.
 
-1. abre el mensaje de acceso enviado por Language Center Chile;
-2. entra mediante `{{enlace_acceso_alumno}}`;
-3. crea tu propia contraseña si la plataforma lo solicita;
-4. abre **Automatiza tu Negocio en 7 Pasos**;
-5. completa **Bienvenida** antes de entrar al Módulo 1;
-6. descarga una copia individual del workbook y guárdala en tu equipo.
+1. Abre tu mensaje de acceso de Language Center Chile en alianza con Shiluv e inicia sesión desde el enlace de ese mensaje con el mismo correo con el que te registraste.
+2. Busca **Automatiza tu Negocio en 7 Pasos** en **Mis cursos** o en tu panel de estudiante. Abre **Bienvenida** y descarga el workbook desde el aula; guarda una copia para editar.
+3. **Si la ficha muestra «Get this Course» o «Comprar»**, no pulses el botón de compra. Comprueba una vez que tu sesión siga abierta y que usas el correo correcto. Vuelve al panel de estudiante y busca el curso. Si no aparece, o si una lección sigue bloqueada, no pagues, no crees otra cuenta y no uses enlaces alternativos: responde al hilo institucional de acceso para que comprueben tu matrícula.
+4. Si aún no te ha llegado la confirmación, revisa Spam y Promociones. Usa el canal institucional que ya recibiste para el piloto; no envíes contraseña ni código de verificación.
 
-No necesitas comprar nuevamente, crear una segunda cuenta ni compartir una contraseña para resolver un problema de acceso.
+### Qué hacer en tus dos primeras semanas
+
+| Semana | En el aula | Conserva en tu copia |
+|---|---|---|
+| 1 · Diagnóstico | Abre **Bienvenida** y **Diagnóstico y priorización**. Usa la guía «Mi proyecto en marcha» para iniciar tu tablero. Si el video menciona una ruta anterior, sigue las indicaciones semanales escritas del aula. | Hoja `Ruta`, diagnóstico del proceso y tarjeta AN7P-01 con una evidencia. |
+| 2 · Fuentes y cliente | Continúa en **Organiza tu conocimiento y diseña el estudio UX/UI**. Identifica una fuente vigente y formula una pregunta neutral para conocer una necesidad del cliente. | Ficha de fuente y una pregunta en las tarjetas AN7P-02 y AN7P-03, según la guía del tablero. |
+
+Trabaja con datos ficticios. El tablero y el workbook continúan el mismo proyecto; no son una entrega adicional. Si una actividad es solo de repaso, no asumas que registra una nota.
+
+**Si necesitas ayuda:** en el mismo hilo institucional indica qué pudiste abrir, en qué pantalla te detuviste y el dispositivo que usabas. Ejemplo: «Puedo iniciar sesión, pero Diagnóstico me ofrece comprar. Estoy en un teléfono; esperaba ver la lección». No adjuntes credenciales ni capturas sin ocultar nombres, correos y enlaces de invitación.
 
 ## Tu recorrido inicial
 
@@ -53,7 +60,7 @@ No borres tu cuenta, no repitas el pago y no abras varias solicitudes por el mis
 - revisa Spam, Promociones y correos bloqueados;
 - busca un mensaje de Language Center Chile con el nombre del curso;
 - confirma que no estás buscando en una cuenta de correo distinta;
-- solicita revisión indicando tu código `{{codigo_entrega}}`.
+- solicita revisión por el canal institucional ya indicado para el piloto. Incluye el código de entrega solo si lo recibiste; no es requisito para informar un problema.
 
 El equipo de soporte debe comprobar el estado de la misma matrícula antes de generar otra invitación.
 
@@ -166,7 +173,7 @@ Los tiempos internos de prueba no constituyen un SLA comercial mientras esta gu�
 - [ ] Descargué una copia individual del workbook.
 - [ ] Abrí la hoja `Ruta`.
 - [ ] Puedo entrar al Módulo 1.
-- [ ] Sé dónde encontrar mi código de entrega.
+- [ ] Si recibí un código de entrega, sé dónde encontrarlo.
 - [ ] Sé qué canal usar si necesito ayuda.
 - [ ] Sé qué información nunca debo enviar.
 
@@ -200,6 +207,8 @@ Esta guía puede incorporarse al LMS privado únicamente cuando:
 
 ## Fuentes y trazabilidad
 
+- [Control de habilitación del piloto gratuito](https://github.com/KatherineStehberg/ksl-orquestador/issues/242) y [comprobación del CTA con una sesión de alumno](https://github.com/KatherineStehberg/ksl-orquestador/issues/24#issuecomment-8158905745).
+- [Confirmación de montaje de «Mi proyecto en marcha»](https://github.com/KatherineStehberg/ksl-orquestador/issues/127#issuecomment-8271325929).
 - [Matriz de carga LMS de Drive](https://docs.google.com/spreadsheets/d/1q4Ek4Vl2PX7zQW9LlB8K3YY1iGj23bOYhJWCkss6TaQ/edit)
 - [Guía de empaquetado y prueba privada, PR #21](https://github.com/Language-Center-Chile/automatiza-en-pasos/pull/21)
 - [Manifiesto WordPress, PR #22](https://github.com/Language-Center-Chile/automatiza-en-pasos/pull/22)
